@@ -1,0 +1,59 @@
+<template>
+    <div class="portal-container">
+        <header class="portal-header">
+            <div class="header-content">
+                <h1>Smart City Municipal Tax Portal</h1>
+                <p>Official Property Tax Assessment & Payment Management</p>
+            </div>
+        </header>
+
+        <main class="portal-body">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Active Municipal Zones</span>
+                    <span class="metric-value">12</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Registered Properties</span>
+                    <span class="metric-value">1,450</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Tax Assessed</span>
+                    <span class="metric-value">$3,240,000</span>
+                </div>
+            </div>
+
+            <section class="table-section">
+                <h2>Recent Tax Assessments</h2>
+                <div class="table-container">
+                    <table class="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Assessment ID</th>
+                                <th>Property ID</th>
+                                <th>Zone</th>
+                                <th>Assessed Value</th>
+                                <th>Tax Due</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={assessments} for:item="item">
+                                <tr key={item.id}>
+                                    <td>{item.id}</td>
+                                    <td>{item.property}</td>
+                                    <td>{item.zone}</td>
+                                    <td>{item.value}</td>
+                                    <td>{item.tax}</td>
+                                    <td>
+                                        <span class={item.statusClass}>{item.status}</span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</template>
